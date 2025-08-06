@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo</title>
+</head>
+
+<body>
+    <h1>Todo por consola</h1>
+    <input type="button" id="pulsar" name="pulsar" value="pulsar">
+    <input type="button" id="burbuja" name="burbuja" value="ordenar burbuja">
+    <input type="button" id="quicksort" name="quicksort" value="ordenar quicksort">
+
+    <script>
+        console.log("Mensaje de log");
+        console.info("Mensaje de info");
+        console.warn("Mensaje de warning / aviso ");
+        console.error("Mensaje de error");
+        const nombres = ["Luis", "Eva", "Sandra"];
+        console.table(nombres);
+
+        document.getElementById("pulsar").addEventListener("click", procesar);
+
+        function procesar() {
+            // Contador para saber las veces que se ha ejecutado un cierto código
+            // veces es el nombre del contador, porque podemos tener varios
+            // con distintos nombre. Si no se le da nombre, se llama default
+            console.count("veces");
+        }
+        function ordenarBurbuja(arr) {
+            const resultado = [...arr]; // Clonamos el array original
+            const n = resultado.length;
+            for (let i = 0; i < n - 1; i++) {
+                for (let j = 0; j < n - 1 - i; j++) {
+                    if (resultado[j] > resultado[j + 1]) {
+                        // Intercambiar
+                        [resultado[j], resultado[j + 1]] = [resultado[j + 1], resultado[j]];
+                    }
+                }
+            }
+            return resultado;
+        }
+
+        function quicksort(arr) {
+            if (arr.length <= 1) return arr;
+
+            const pivot = arr[arr.length - 1];
+            const izquierda = [];
+            const derecha = [];
+
+            for (let i = 0; i < arr.length - 1; i++) {
+                if (arr[i] < pivot) {
+                    izquierda.push(arr[i]);
+                } else {
+                    derecha.push(arr[i]);
+                }
+            }
+
+            return [...quicksort(izquierda), pivot, ...quicksort(derecha)];
+        }
+
+
+        const numeros = Array.from({ length: 1_000_000 }, () => Math.floor(Math.random() * 101));
+
+        document.getElementById("burbuja")
+            .addEventListener("click", () => {
+                console.time("tiempo"); // Ponemos en marcha un contador de tiempo
+                ordenarBurbuja(numeros);
+                console.timeEnd("tiempo"); // Paramos el contador y muestra el tiempo
+            } );
+
+        document.getElementById("quicksort")
+            .addEventListener("click", () => {
+                console.time("tiempo"); // Ponemos en marcha un contador de tiempo
+                quicksort(numeros);
+                console.timeEnd("tiempo"); // Paramos el contador y muestra el tiempo
+            } );
+
+    </script>
+
+</body>
+
+</html>
