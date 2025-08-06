@@ -62,7 +62,7 @@
         }
 
 
-        const numeros = Array.from({ length: 1_000_000 }, () => Math.floor(Math.random() * 101));
+        const numeros = Array.from({ length: 100_000 }, () => Math.floor(Math.random() * 101));
 
         document.getElementById("burbuja")
             .addEventListener("click", () => {
@@ -77,6 +77,14 @@
                 quicksort(numeros);
                 console.timeEnd("tiempo"); // Paramos el contador y muestra el tiempo
             } );
+        
+        for(let i = 0; i < 100; i++) {
+            const numero = Math.floor(Math.random() * 50);
+            // Si se cumple la condición mostrar un mensaje
+            // Está pensado para cosas que no deberían pasar
+            // O para realizar test y comprobar que se devuelve lo esperado
+            console.assert(numero == 10, "El número es 10");
+        }
 
     </script>
 

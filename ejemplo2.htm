@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>ejemplo</title>
+</head>
+<body>
+    <h1>Puntos de interrupción. Todo desde el inspector</h1>
+
+    <script>
+        // Un código cualquiera sin ningún sentido en concreto
+        const h1 = document.querySelector("h1");
+        for(let i = 0; i < 100; i++) {
+            if(i % 2 == 0) {
+                console.log(i, "Es par");
+            } else {
+                console.log(i, "Es impar");
+            }
+        }
+
+        let contenido = "Mensaje uno";
+        contenido += " y el mensaje dos";
+        console.log(contenido);
+
+        for(let i = 0; i < 100; i++) {
+            const valor = Math.floor(Math.random() * 50);
+            console.log(valor);
+        }
+
+    </script>
+</body>
+</html>
